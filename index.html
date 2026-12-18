@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GameStore: descubre y compra tus videojuegos favoritos.">
+  <title>GameStore | Tu mundo gamer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.akamai.steamstatic.com">
+  <link rel="stylesheet" href="css/estilos.css">
+  <style id="gamestore-design-fallback">
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#080914;--surface:#111326;--surface2:#171a33;--white:#f8f8ff;
+  --muted:#a7abc4;--purple:#9b5cff;--cyan:#27e0ff;--pink:#ff4fc8;
+  --line:rgba(255,255,255,.11);--glow:0 0 35px rgba(155,92,255,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;color:var(--white);font-family:Inter,Arial,sans-serif;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 10% 8%,rgba(91,47,190,.23),transparent 32%),
+    radial-gradient(ellipse at 90% 35%,rgba(0,188,255,.12),transparent 30%),
+    radial-gradient(ellipse at 55% 90%,rgba(255,53,177,.09),transparent 35%),var(--bg);
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.17;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:46px 46px}
+a{text-decoration:none}
+.navbar{background:rgba(7,8,20,.88)!important;backdrop-filter:blur(18px);border-bottom:1px solid rgba(155,92,255,.22);padding:13px 0;box-shadow:0 8px 35px rgba(0,0,0,.25)}
+.navbar-brand{font-family:Orbitron,sans-serif;font-size:1.28rem;letter-spacing:1px;color:white!important}
+.navbar-brand>span:last-child{color:var(--cyan)}
+.brand-icon{display:inline-grid;place-items:center;width:38px;height:38px;margin-right:7px;border-radius:12px;background:linear-gradient(135deg,var(--purple),#435dff 65%,var(--cyan));box-shadow:0 0 22px rgba(119,91,255,.55);font-size:1.2rem}
+.navbar .nav-link{color:#e1e2f5;padding:10px 15px!important;font-size:.9rem;font-weight:600;transition:.2s}
+.navbar .nav-link:hover{color:var(--cyan);text-shadow:0 0 15px rgba(39,224,255,.6)}
+.dropdown-menu{background:#14162c;border:1px solid rgba(155,92,255,.3);padding:8px;box-shadow:var(--glow)}
+.dropdown-item{color:#e6e6f5;border-radius:7px;padding:9px 12px}
+.dropdown-item:hover{background:linear-gradient(90deg,rgba(155,92,255,.3),rgba(39,224,255,.13));color:white}
+.btn-cart{background:linear-gradient(110deg,#6937bb,#2c5dbd);color:white;border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 15px;box-shadow:0 0 20px rgba(112,75,220,.24)}
+.btn-cart:hover{color:white;filter:brightness(1.2)}
+.cart-count{display:inline-grid;place-items:center;background:var(--cyan);color:#07101c;border-radius:50%;width:20px;height:20px;font-size:.7rem;font-weight:900;margin-left:5px}
+
+/* PORTADA */
+.hero-section{padding-top:73px;position:relative}
+.hero-section .carousel{overflow:hidden}
+.hero-img{height:min(730px,72vw);min-height:510px;object-fit:cover;object-position:center;filter:saturate(1.16) contrast(1.05);transform:scale(1.015)}
+.hero-section .carousel-item:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,19,.96) 0%,rgba(5,6,19,.77) 39%,rgba(5,6,19,.18) 100%),linear-gradient(0deg,rgba(8,9,20,.8),transparent 45%)}
+.carousel-caption{left:10%;right:10%;bottom:19%;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#c5a7ff;font-size:.7rem;font-weight:900;letter-spacing:3px;margin-bottom:17px}
+.eyebrow:before{content:"";width:27px;height:2px;background:linear-gradient(90deg,var(--purple),var(--cyan));box-shadow:0 0 12px var(--purple)}
+.carousel-caption h1,.promo-content h2{font-family:Orbitron,sans-serif;font-size:clamp(2.9rem,6.5vw,6rem);font-weight:900;line-height:1.08;letter-spacing:-2px;text-transform:uppercase;margin-bottom:19px;text-shadow:0 8px 35px rgba(0,0,0,.45)}
+.carousel-caption h1 span,.promo-content h2 span{background:linear-gradient(90deg,#b68aff,#54dcff 75%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(89,130,255,.3))}
+.carousel-caption p{color:#d9daf0;max-width:520px;font-size:1.04rem;line-height:1.7;margin-bottom:27px}
+.btn-primary-glow{background:linear-gradient(105deg,#8a4cf3,#4d69f6 60%,#13bde3);border:0;color:white;border-radius:10px;padding:13px 22px;font-weight:800;letter-spacing:.3px;box-shadow:0 8px 30px rgba(111,77,244,.42),inset 0 1px rgba(255,255,255,.25);transition:.25s}
+.btn-primary-glow:hover{color:white;transform:translateY(-3px);box-shadow:0 13px 38px rgba(57,156,255,.4)}
+.carousel-indicators{z-index:3;bottom:20px}
+.carousel-indicators [data-bs-target]{width:32px;height:4px;border:0;border-radius:8px;background:#c5b5ff}
+.carousel-control-prev,.carousel-control-next{z-index:4;width:8%}
+.hero-bottom{display:flex;justify-content:space-between;gap:15px;padding-top:20px;padding-bottom:20px;color:#c6c8df;font-size:.84rem}
+.hero-bottom>div{padding:11px 17px;border:1px solid var(--line);border-radius:10px;background:rgba(17,19,38,.55);flex:1;text-align:center}
+.hero-bottom i{color:var(--cyan);margin-right:7px}
+
+/* SECCIONES */
+.section-space{padding-top:95px;padding-bottom:95px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px}
+.section-heading h2{font-family:Orbitron,sans-serif;text-transform:uppercase;font-size:clamp(1.9rem,3.8vw,3.1rem);font-weight:900;letter-spacing:-1.4px;margin:0}
+.section-heading h2 span{background:linear-gradient(90deg,#b68aff,#46dfff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.section-heading p{color:var(--muted);margin:10px 0 0}
+.view-all{color:#c9adff;font-weight:800}.view-all:hover{color:var(--cyan)}
+.filter-bar{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:28px}
+.filter-pills{display:flex;gap:9px;flex-wrap:wrap}
+.filter-btn{border:1px solid rgba(177,151,255,.22);background:rgba(18,20,42,.8);color:#c5c7df;border-radius:30px;padding:9px 18px;font-size:.82rem;font-weight:700;transition:.2s}
+.filter-btn:hover,.filter-btn.active{background:linear-gradient(100deg,#7844d5,#386fd2);border-color:transparent;color:white;box-shadow:0 5px 18px rgba(107,74,218,.3)}
+.search-box{display:flex;align-items:center;gap:9px;background:rgba(18,20,42,.9);border:1px solid rgba(92,178,255,.23);padding:10px 14px;border-radius:10px;color:var(--cyan);min-width:240px}
+.search-box:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(39,224,255,.08)}
+.search-box input{background:transparent;border:0;outline:0;color:white;width:100%;font:inherit;font-size:.85rem}
+.search-box input::placeholder{color:#858aa7}
+
+/* TARJETAS CON MARCOS DE COLOR */
+.game-card{height:100%;position:relative;background:linear-gradient(145deg,rgba(27,28,57,.97),rgba(12,14,29,.98));border:1px solid rgba(171,137,255,.2);border-radius:17px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;display:flex;flex-direction:column;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.game-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--pink));opacity:.8;z-index:2}
+.game-card:hover{transform:translateY(-9px);border-color:rgba(72,218,255,.6);box-shadow:0 20px 45px rgba(0,0,0,.38),0 0 27px rgba(118,76,230,.18)}
+.game-image{height:215px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#6d43bd 0%,#262c62 45%,#12152b 100%);isolation:isolate}
+.game-image:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(155,92,255,.35),transparent 45%,rgba(39,224,255,.23));z-index:1;pointer-events:none;mix-blend-mode:screen}
+.game-image:after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(0deg,rgba(9,10,25,.68),transparent);z-index:1;pointer-events:none}
+.game-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .5s;filter:saturate(1.12)}
+.game-card:hover .game-image img{transform:scale(1.08);filter:saturate(1.35)}
+.game-tag{position:absolute;top:14px;left:14px;z-index:2;background:linear-gradient(100deg,#8546e8,#506af3);color:white;font-size:.62rem;font-weight:900;letter-spacing:.9px;padding:7px 11px;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.game-tag.sale{background:linear-gradient(100deg,#087e83,#16b6b0)}
+.wish-btn{position:absolute;top:12px;right:13px;z-index:2;border:1px solid rgba(255,255,255,.2);width:36px;height:36px;border-radius:50%;background:rgba(8,9,25,.7);backdrop-filter:blur(8px);color:white;transition:.2s}
+.wish-btn:hover{border-color:var(--pink);color:var(--pink)}
+.wish-btn.liked{color:#ff69b4;border-color:#ff69b4}
+.game-info{padding:20px;display:flex;flex-direction:column;flex:1}
+.game-meta{display:flex;justify-content:space-between;color:#b8a8ed;font-size:.64rem;font-weight:900;letter-spacing:.8px}
+.rating{color:#ffd36b}.rating i{margin-right:3px}
+.game-info h3{font-size:1.13rem;font-weight:800;margin:13px 0 8px}
+.game-info p{color:#aeb2cb;font-size:.83rem;line-height:1.65;margin:0 0 22px;min-height:44px}
+.game-bottom{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.game-bottom small{display:block;color:#8f94b2;font-size:.68rem;margin-bottom:2px}
+.game-bottom strong{font-family:Orbitron,sans-serif;font-size:1.2rem;color:#fff}
+.buy-btn{background:linear-gradient(105deg,rgba(132,73,226,.24),rgba(37,173,222,.18));color:#e6dcff;border:1px solid rgba(165,126,255,.48);border-radius:8px;padding:9px 13px;font-weight:800;font-size:.77rem;transition:.2s}
+.buy-btn:hover,.buy-btn.added{background:linear-gradient(100deg,#8551e7,#267bd0);color:white;border-color:transparent;box-shadow:0 5px 17px rgba(116,76,222,.35)}
+.no-results{color:var(--muted);text-align:center;padding:35px}
+
+/* BANNER Y NOSOTROS */
+.promo-section{position:relative;overflow:hidden;border-top:1px solid rgba(166,120,255,.25);border-bottom:1px solid rgba(45,210,255,.22);background:radial-gradient(ellipse at 80% 50%,rgba(96,54,198,.4),transparent 36%),radial-gradient(ellipse at 20% 20%,rgba(22,179,222,.13),transparent 38%),linear-gradient(105deg,#14112d,#0d1830)}
+.promo-content{min-height:380px;display:flex;align-items:center;justify-content:space-between;padding-top:60px;padding-bottom:60px}
+.promo-content h2{font-size:clamp(2.5rem,5.3vw,4.8rem);letter-spacing:-1px}
+.promo-content p{color:#c1c4dd;margin-bottom:25px}
+.promo-art{position:relative;width:42%;height:270px;display:grid;place-items:center}
+.promo-art>i{font-size:12rem;color:#b99aff;filter:drop-shadow(0 0 22px rgba(154,93,255,.9)) drop-shadow(0 0 60px rgba(39,224,255,.4));transform:rotate(-13deg);z-index:2}
+.orb{position:absolute;border-radius:50%;filter:blur(1px)}
+.orb-one{width:235px;height:235px;border:1px solid rgba(174,142,255,.65);box-shadow:0 0 55px rgba(127,84,232,.28),inset 0 0 45px rgba(39,224,255,.12)}
+.orb-two{width:310px;height:310px;border:1px dashed rgba(87,206,255,.42);animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.centered{justify-content:center;text-align:center}.centered p{max-width:550px;margin-left:auto;margin-right:auto}
+.feature-card{height:100%;padding:30px;background:linear-gradient(145deg,rgba(27,28,57,.85),rgba(13,15,31,.95));border:1px solid rgba(171,137,255,.2);border-radius:15px;text-align:center;transition:.25s}
+.feature-card:hover{transform:translateY(-6px);border-color:rgba(39,224,255,.5);box-shadow:var(--glow)}
+.feature-card>i{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,rgba(155,92,255,.35),rgba(39,224,255,.15));border:1px solid rgba(177,146,255,.3);color:#c6a9ff;font-size:1.65rem;margin-bottom:18px}
+.feature-card h3{font-size:1.05rem;font-weight:800}.feature-card p{color:var(--muted);font-size:.86rem;line-height:1.7;margin:0}
+
+/* PIE */
+footer{background:rgba(5,6,15,.94);border-top:1px solid rgba(155,92,255,.24)}
+.footer-main{padding-top:60px;padding-bottom:50px}
+.footer-about{color:#9298b4;font-size:.85rem;line-height:1.8;max-width:330px;margin:17px 0}
+.footer-main h4{font-size:.98rem;font-weight:800;margin:8px 0 20px}
+.socials{display:flex;gap:10px}
+.socials a{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#171a34;border:1px solid rgba(155,92,255,.2);color:#c7aaff;transition:.2s}
+.socials a:hover{background:linear-gradient(135deg,#804ce0,#287ec5);color:white;transform:translateY(-3px)}
+.footer-links,.contact-list{list-style:none;padding:0;margin:0;color:#9da2bd;font-size:.84rem}
+.footer-links li{margin-bottom:12px}.footer-links a{color:#9da2bd}.footer-links a:hover{color:var(--cyan)}
+.contact-list li{margin-bottom:13px}.contact-list i{color:var(--cyan);margin-right:9px}
+.footer-bottom{border-top:1px solid var(--line);padding:18px 0;color:#7e849f;font-size:.75rem}.footer-bottom i{color:#ff5ca8}
+.cart-modal{background:#15172d;color:white;border:1px solid rgba(155,92,255,.35);box-shadow:0 0 40px rgba(0,0,0,.45)}
+.cart-modal .modal-header,.cart-modal .modal-footer{border-color:var(--line)}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.cart-item button{border:0;background:transparent;color:#ff819f}
+.empty-cart{color:var(--muted);text-align:center;padding:25px 0}
+.cart-total{display:flex;justify-content:space-between;padding-top:20px;font-size:1.1rem}
+.cart-total strong{color:#c5aaff}
+.toast{background:#171a2b!important;border:1px solid rgba(39,224,255,.25)!important}
+
+/* RESPONSIVE */
+@media(max-width:767px){
+  .hero-img{height:570px;min-height:570px}
+  .hero-section .carousel-item:after{background:linear-gradient(90deg,rgba(5,6,19,.94),rgba(5,6,19,.5)),linear-gradient(0deg,rgba(8,9,20,.85),transparent 60%)}
+  .carousel-caption{left:8%;right:8%;bottom:17%}
+  .carousel-caption h1{font-size:3.2rem;letter-spacing:-1px}
+  .carousel-caption p{font-size:.9rem}
+  .hero-bottom{display:grid;grid-template-columns:1fr;gap:8px}
+  .hero-bottom>div{padding:9px}
+  .section-space{padding-top:68px;padding-bottom:68px}
+  .section-heading{align-items:start;gap:12px}
+  .section-heading h2{font-size:2.1rem}
+  .section-heading p{font-size:.86rem}
+  .view-all{white-space:nowrap;font-size:.8rem;margin-top:10px}
+  .filter-bar{align-items:stretch;flex-direction:column}
+  .search-box{width:100%}
+  .game-image{height:190px}
+  .promo-content{min-height:0}
+  .promo-art{width:30%;height:190px}
+  .promo-art>i{font-size:6rem}
+  .orb-one{width:125px;height:125px}.orb-two{width:165px;height:165px}
+  .promo-content h2{font-size:2.7rem}
+  .promo-content p{font-size:.85rem}
+  .feature-card{padding:24px 18px}
+}
+@media(max-width:420px){
+  .carousel-caption h1{font-size:2.65rem}
+  .promo-art{display:none}
+  .section-heading{display:block}
+  .view-all{display:inline-block;margin-top:14px}
+}
+
+
+/* ACABADO EXTRA: FONDO GAMER EN TODA LA PÁGINA */
+main{position:relative;isolation:isolate}
+main:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(ellipse at 12% 18%,rgba(120,65,220,.16),transparent 34%),
+ radial-gradient(ellipse at 88% 48%,rgba(0,185,235,.11),transparent 32%),
+ radial-gradient(ellipse at 45% 88%,rgba(235,55,165,.09),transparent 36%)}
+#catalogo{position:relative}
+#catalogo:after{content:"";position:absolute;z-index:-1;inset:28px -4vw 20px;border-radius:34px;background:linear-gradient(135deg,rgba(22,23,49,.82),rgba(9,13,29,.74));border:1px solid rgba(156,117,255,.13);box-shadow:0 25px 80px rgba(0,0,0,.2)}
+.feature-row{position:relative}
+.feature-card{background:linear-gradient(145deg,rgba(31,31,65,.92),rgba(12,17,35,.96))}
+.section-heading p{color:#c0c4dc}
+.view-all{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border:1px solid rgba(173,142,255,.3);border-radius:10px;background:rgba(104,70,180,.13)}
+.navbar .dropdown-menu{border-radius:12px}
+@media(max-width:767px){#catalogo:after{inset:18px -12px 12px}}
+
+
+/* CONTACTO WHATSAPP */
+.contact-cta{padding:35px 0 85px;position:relative}
+.contact-cta-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:28px;padding:36px 42px;border-radius:24px;border:1px solid rgba(39,224,255,.3);background:radial-gradient(circle at 8% 50%,rgba(37,211,102,.2),transparent 27%),linear-gradient(115deg,#151a35,#11142a 55%,#102b32);box-shadow:0 20px 55px rgba(0,0,0,.28),0 0 35px rgba(39,224,255,.08)}
+.contact-cta-card:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(37,211,102,.22);border-radius:50%;right:12%;top:-145px;box-shadow:0 0 0 25px rgba(37,211,102,.035),0 0 0 55px rgba(37,211,102,.025);pointer-events:none}
+.contact-cta-icon{flex:0 0 82px;width:82px;height:82px;display:grid;place-items:center;border-radius:23px;color:#fff;font-size:2.8rem;background:linear-gradient(145deg,#20d66b,#079b50);box-shadow:0 10px 30px rgba(37,211,102,.3)}
+.contact-cta-copy{flex:1;position:relative;z-index:1}
+.contact-cta-copy .eyebrow{margin-bottom:9px;color:#65e99a}
+.contact-cta-copy h2{font-family:Orbitron,sans-serif;text-transform:uppercase;font-size:clamp(1.35rem,3vw,2.25rem);font-weight:900;margin:0 0 9px}
+.contact-cta-copy h2 span{color:#53e993}
+.contact-cta-copy p{color:#c3c9dc;margin:0;line-height:1.65}
+.whatsapp-cta{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;padding:15px 20px;border-radius:12px;background:linear-gradient(110deg,#20d66b,#079b50);color:#fff;font-weight:900;box-shadow:0 9px 26px rgba(37,211,102,.25);transition:.25s}
+.whatsapp-cta:hover{color:#fff;transform:translateY(-4px);box-shadow:0 14px 32px rgba(37,211,102,.38)}
+.whatsapp-float{position:fixed;right:24px;bottom:24px;z-index:1050;display:flex;align-items:center;gap:10px;padding:13px 17px;border-radius:50px;background:linear-gradient(110deg,#20d66b,#079b50);color:white;font-weight:800;box-shadow:0 8px 28px rgba(0,0,0,.35),0 0 22px rgba(37,211,102,.28);transition:.25s}
+.whatsapp-float i{font-size:1.55rem}.whatsapp-float:hover{color:#fff;transform:translateY(-4px) scale(1.02)}
+
+/* BOTON DE TEMA */
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:30px;border:1px solid rgba(174,142,255,.38);background:linear-gradient(110deg,rgba(119,72,207,.25),rgba(39,184,225,.13));color:#f2eaff;font-size:.8rem;font-weight:800;white-space:nowrap;transition:.25s}
+.theme-toggle i{font-size:1.05rem;color:#ffe17a}.theme-toggle:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(39,224,255,.2);transform:translateY(-2px)}
+
+/* TEMA CLARO: conserva los acentos gamer con fondos luminosos */
+body.light-theme{--bg:#eef1fb;--surface:#fff;--surface2:#e5e9f7;--white:#20243b;--muted:#606985;--line:rgba(47,57,99,.14);color:#20243b;background:radial-gradient(ellipse at 10% 8%,rgba(135,91,230,.16),transparent 34%),radial-gradient(ellipse at 90% 35%,rgba(0,174,220,.12),transparent 32%),#f3f5fc}
+body.light-theme:before{opacity:.35;background-image:linear-gradient(rgba(77,82,130,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(77,82,130,.07) 1px,transparent 1px)}
+body.light-theme .navbar{background:rgba(249,250,255,.92)!important;border-bottom-color:rgba(110,83,190,.2);box-shadow:0 8px 30px rgba(48,54,95,.1)}
+body.light-theme .navbar .nav-link{color:#343957}body.light-theme .navbar-brand{color:#222744!important}
+body.light-theme .dropdown-menu{background:#fff;border-color:#d9d8f0}body.light-theme .dropdown-item{color:#333957}body.light-theme .dropdown-item:hover{color:#262b48;background:#eeeaff}
+body.light-theme .hero-bottom{color:#414968}body.light-theme .hero-bottom>div{background:rgba(255,255,255,.76);border-color:#dfe2f2}
+body.light-theme .section-heading h2,body.light-theme .game-info h3,body.light-theme .feature-card h3{color:#252a48}
+body.light-theme .section-heading p{color:#606985}body.light-theme .filter-btn{background:#fff;color:#454b6c;border-color:#d9dcef}
+body.light-theme .search-box{background:#fff;border-color:#d9dcef}body.light-theme .search-box input{color:#272c49}body.light-theme .search-box input::placeholder{color:#858ba4}
+body.light-theme .game-card{background:linear-gradient(145deg,#fff,#f2f3fc);border-color:#dfe1f2;box-shadow:0 12px 30px rgba(49,55,100,.1)}
+body.light-theme .game-info p{color:#606985}body.light-theme .game-meta{color:#6954a7}body.light-theme .game-bottom strong{color:#292d4b}body.light-theme .game-bottom small{color:#737b98}
+body.light-theme #catalogo:after{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(231,235,250,.88));border-color:rgba(123,103,190,.16);box-shadow:0 25px 70px rgba(58,67,120,.1)}
+body.light-theme .feature-card{background:linear-gradient(145deg,#fff,#f0f2fc);border-color:#dfe1f2}body.light-theme .feature-card p{color:#626a86}
+body.light-theme footer{background:rgba(231,235,248,.96);border-top-color:#d8dced}body.light-theme .footer-about,body.light-theme .footer-links,body.light-theme .contact-list{color:#626985}body.light-theme .footer-links a{color:#626985}body.light-theme .footer-main h4{color:#282d4a}body.light-theme .socials a{background:#fff;color:#6650a5;border-color:#dedff0}body.light-theme .footer-bottom{color:#707895;border-color:#d9dced}
+body.light-theme .cart-modal{background:#fff;color:#292d4b;border-color:#d9dcef}body.light-theme .cart-modal .btn-close{filter:none}body.light-theme .cart-modal .modal-header,body.light-theme .cart-modal .modal-footer{border-color:#e0e3f0}body.light-theme .cart-item{border-color:#e0e3f0}body.light-theme .empty-cart{color:#68708b}
+body.light-theme .contact-cta-card{background:radial-gradient(circle at 8% 50%,rgba(37,211,102,.12),transparent 27%),linear-gradient(115deg,#fff,#edf3ff 60%,#e7f8f3);border-color:#d8e7e7;box-shadow:0 18px 45px rgba(49,67,111,.12)}body.light-theme .contact-cta-copy h2{color:#252a48}body.light-theme .contact-cta-copy p{color:#5c6682}
+body.light-theme .theme-toggle{background:linear-gradient(110deg,#fff0bd,#eee9ff);border-color:#e0d5a8;color:#44405e}body.light-theme .theme-toggle i{color:#6d54b5}
+@media(max-width:767px){.contact-cta{padding:20px 0 65px}.contact-cta-card{padding:27px 22px;flex-direction:column;text-align:center;gap:18px}.contact-cta-icon{width:68px;height:68px;flex-basis:68px;font-size:2.3rem}.whatsapp-cta{white-space:normal;width:100%}.whatsapp-float{right:14px;bottom:14px;padding:13px}.whatsapp-float span{display:none}.theme-toggle{margin:8px 0}}
+
+
+/* FIX DEFINITIVO DE TEMAS: estas reglas van al final para prevalecer sobre estilos anteriores. */
+html[data-theme="dark"] body, body:not(.light-theme) {
+  background-color:#080914 !important;
+  color:#f8f8ff !important;
+}
+html[data-theme="light"] body, body.light-theme {
+  background:linear-gradient(135deg,#f8fbff 0%,#e5efff 48%,#f4eaff 100%) !important;
+  background-color:#eef3ff !important;
+  color:#202b49 !important;
+}
+body.light-theme .navbar {
+  background:rgba(248,251,255,.98) !important;
+  border-bottom:1px solid #cbd8ee !important;
+}
+body.light-theme #inicio, body.light-theme main, body.light-theme section:not(.promo-section) {
+  color:#202b49;
+}
+body.light-theme #catalogo:after {
+  background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(225,237,255,.97)) !important;
+}
+body.light-theme .theme-toggle {
+  background:linear-gradient(120deg,#fff1b8,#dceaff) !important;
+  color:#263451 !important;
+  border:1px solid #b9c9e5 !important;
+  box-shadow:0 4px 16px rgba(60,85,140,.18) !important;
+}
+body:not(.light-theme) .theme-toggle {
+  background:linear-gradient(120deg,#33205e,#07576a) !important;
+  color:#fff !important;
+  border:1px solid rgba(174,142,255,.55) !important;
+}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#inicio"><span class="brand-icon"><i class="bi bi-controller"></i></span> GAME<span>STORE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Géneros</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#catalogo">Acción</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Aventura</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Deportes</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Estrategia</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Rol (RPG)</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Plataformas</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#catalogo">PC</a></li>
+            <li><a class="dropdown-item" href="#catalogo">PlayStation</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Xbox</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Nintendo Switch</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Multiplataforma</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Nosotros</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#nosotros">Quiénes somos</a></li>
+            <li><a class="dropdown-item" href="#nosotros">Nuestra misión</a></li>
+            <li><a class="dropdown-item" href="#nosotros">Nuestra visión</a></li>
+            <li><a class="dropdown-item" href="#contacto">Contacto</a></li>
+            <li><a class="dropdown-item" href="#contacto">Atención al cliente</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions d-flex align-items-center gap-2">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activar modo claro" title="Cambiar apariencia">
+          <i class="bi bi-sun-fill" id="themeIcon"></i><span class="d-none d-xl-inline" id="themeLabel">Modo claro</span>
+        </button>
+        <a class="nav-link search-link" href="#catalogo" aria-label="Buscar"><i class="bi bi-search"></i></a>
+        <button class="btn btn-cart position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+          <i class="bi bi-cart3"></i><span class="d-lg-none ms-2">Carrito</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header id="inicio" class="hero-section">
+  <div id="gameCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#gameCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Diapositiva 1"></button>
+      <button type="button" data-bs-target="#gameCarousel" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+      <button type="button" data-bs-target="#gameCarousel" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+      <button type="button" data-bs-target="#gameCarousel" data-bs-slide-to="3" aria-label="Diapositiva 4"></button>
+      <button type="button" data-bs-target="#gameCarousel" data-bs-slide-to="4" aria-label="Diapositiva 5"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/1091500/library_hero.jpg" class="d-block w-100 hero-img" alt="Cyberpunk 2077" onerror="this.src='https://placehold.co/1600x650/17132b/ffffff?text=Cyberpunk+2077'">
+        <div class="hero-shade"></div><div class="carousel-caption text-start">
+          <span class="eyebrow">EXPERIENCIA DESTACADA</span><h1>El futuro está<br><span>en tus manos.</span></h1>
+          <p>Explora mundos increíbles y vive aventuras que recordarás.</p><a href="#catalogo" class="btn btn-primary-glow">Explorar juegos <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/1245620/library_hero.jpg" class="d-block w-100 hero-img" alt="Elden Ring" onerror="this.src='https://placehold.co/1600x650/17132b/ffffff?text=Elden+Ring'">
+        <div class="hero-shade"></div><div class="carousel-caption text-start"><span class="eyebrow">AVENTURA ÉPICA</span><h1>Descubre un<br><span>nuevo destino.</span></h1><p>Desafía tus límites en universos llenos de misterio.</p><a href="#catalogo" class="btn btn-primary-glow">Ver catálogo <i class="bi bi-arrow-right"></i></a></div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/1174180/library_hero.jpg" class="d-block w-100 hero-img" alt="Red Dead Redemption 2" onerror="this.src='https://placehold.co/1600x650/17132b/ffffff?text=Red+Dead+Redemption+2'">
+        <div class="hero-shade"></div><div class="carousel-caption text-start"><span class="eyebrow">MUNDO ABIERTO</span><h1>Historias que<br><span>te atrapan.</span></h1><p>Tu próxima gran aventura comienza aquí.</p><a href="#catalogo" class="btn btn-primary-glow">Comprar ahora <i class="bi bi-arrow-right"></i></a></div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/1086940/library_hero.jpg" class="d-block w-100 hero-img" alt="Baldur's Gate 3" onerror="this.src='https://placehold.co/1600x650/17132b/ffffff?text=Baldurs+Gate+3'">
+        <div class="hero-shade"></div><div class="carousel-caption text-start"><span class="eyebrow">ROL Y FANTASÍA</span><h1>Crea tu propia<br><span>leyenda.</span></h1><p>Decisiones, personajes y mundos por descubrir.</p><a href="#catalogo" class="btn btn-primary-glow">Descubrir más <i class="bi bi-arrow-right"></i></a></div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/1593500/library_hero.jpg" class="d-block w-100 hero-img" alt="God of War" onerror="this.src='https://placehold.co/1600x650/17132b/ffffff?text=God+of+War'">
+        <div class="hero-shade"></div><div class="carousel-caption text-start"><span class="eyebrow">ACCIÓN Y EMOCIÓN</span><h1>Juega sin<br><span>límites.</span></h1><p>Encuentra los títulos que estabas buscando.</p><a href="#catalogo" class="btn btn-primary-glow">Ver ofertas <i class="bi bi-arrow-right"></i></a></div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#gameCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Anterior</span></button>
+    <button class="carousel-control-next" type="button" data-bs-target="#gameCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Siguiente</span></button>
+  </div>
+  <div class="hero-bottom container"><div><i class="bi bi-lightning-charge-fill"></i> Ofertas para todos los gamers</div><div><i class="bi bi-shield-check"></i> Compra fácil y segura</div><div><i class="bi bi-controller"></i> Diversión sin límites</div></div>
+</header>
+
+<main>
+  <section class="section-space container" id="catalogo">
+    <div class="section-heading">
+      <div><span class="eyebrow">ELIGE TU PRÓXIMA AVENTURA</span><h2>Juegos <span>por plataforma</span></h2><p>Explora tus plataformas favoritas y descubre sus mejores juegos.</p></div>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-pills" role="group" aria-label="Filtrar por plataforma">
+        <button class="filter-btn active" data-filter="ps5" aria-pressed="true">PS5</button><button class="filter-btn" data-filter="ps4" aria-pressed="false">PS4</button><button class="filter-btn" data-filter="switch" aria-pressed="false">Switch</button><button class="filter-btn" data-filter="switch2" aria-pressed="false">Switch 2</button><button class="filter-btn" data-filter="steam" aria-pressed="false">Steam</button>
+      </div>
+      <div class="search-box"><i class="bi bi-search"></i><input type="search" id="gameSearch" placeholder="Buscar videojuego..." aria-label="Buscar videojuego"></div>
+    </div>
+    <div class="row g-4" id="productGrid">
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="ps5" data-name="Marvel’s Spider-Man 2">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/2651280/header.jpg" alt="Imagen de Marvel’s Spider-Man 2" loading="lazy"><span class="game-tag">PS5</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>ACCIÓN · AVENTURA</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Marvel’s Spider-Man 2</h3><p>Explora Nueva York con Peter Parker y Miles Morales.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 279</strong></div><button class="buy-btn" data-name="Marvel’s Spider-Man 2" data-price="279"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="ps5" data-name="God of War Ragnarök">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/2322010/header.jpg" alt="Imagen de God of War Ragnarök" loading="lazy"><span class="game-tag">PS5</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>ACCIÓN · AVENTURA</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>God of War Ragnarök</h3><p>Una aventura épica por los reinos nórdicos.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 299</strong></div><button class="buy-btn" data-name="God of War Ragnarök" data-price="299"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="ps5" data-name="Horizon Forbidden West">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/2420110/header.jpg" alt="Imagen de Horizon Forbidden West" loading="lazy"><span class="game-tag">PS5</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>AVENTURA · RPG</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Horizon Forbidden West</h3><p>Descubre un mundo salvaje lleno de máquinas.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 249</strong></div><button class="buy-btn" data-name="Horizon Forbidden West" data-price="249"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="ps5" data-name="Ghost of Tsushima Director’s Cut">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/2215430/header.jpg" alt="Imagen de Ghost of Tsushima Director’s Cut" loading="lazy"><span class="game-tag">PS5</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>ACCIÓN · AVENTURA</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Ghost of Tsushima Director’s Cut</h3><p>Defiende Tsushima en una aventura samurái.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 229</strong></div><button class="buy-btn" data-name="Ghost of Tsushima Director’s Cut" data-price="229"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="ps5" data-name="The Last of Us Part I">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1888930/header.jpg" alt="Imagen de The Last of Us Part I" loading="lazy"><span class="game-tag">PS5</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>ACCIÓN · AVENTURA</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>The Last of Us Part I</h3><p>Sobrevive en una historia intensa y emocionante.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 219</strong></div><button class="buy-btn" data-name="The Last of Us Part I" data-price="219"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="ps4" data-name="Red Dead Redemption 2">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg" alt="Imagen de Red Dead Redemption 2" loading="lazy"><span class="game-tag">PS4</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>AVENTURA · ACCIÓN</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Red Dead Redemption 2</h3><p>Vive una historia inolvidable en el salvaje oeste.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 199</strong></div><button class="buy-btn" data-name="Red Dead Redemption 2" data-price="199"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="ps4" data-name="God of War">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1593500/header.jpg" alt="Imagen de God of War" loading="lazy"><span class="game-tag">PS4</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>ACCIÓN · AVENTURA</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>God of War</h3><p>Acompaña a Kratos y Atreus en su viaje.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 189</strong></div><button class="buy-btn" data-name="God of War" data-price="189"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="ps4" data-name="The Witcher 3: Wild Hunt">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/292030/header.jpg" alt="Imagen de The Witcher 3: Wild Hunt" loading="lazy"><span class="game-tag">PS4</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>RPG · AVENTURA</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>The Witcher 3: Wild Hunt</h3><p>Conviértete en Geralt en un mundo fantástico.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 129</strong></div><button class="buy-btn" data-name="The Witcher 3: Wild Hunt" data-price="129"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="ps4" data-name="Mortal Kombat 11">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/976310/header.jpg" alt="Imagen de Mortal Kombat 11" loading="lazy"><span class="game-tag">PS4</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>LUCHA · ACCIÓN</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Mortal Kombat 11</h3><p>Combates brutales y personajes legendarios.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 119</strong></div><button class="buy-btn" data-name="Mortal Kombat 11" data-price="119"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="ps4" data-name="Horizon Zero Dawn">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1151640/header.jpg" alt="Imagen de Horizon Zero Dawn" loading="lazy"><span class="game-tag">PS4</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>AVENTURA · RPG</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Horizon Zero Dawn</h3><p>Descubre los secretos de un mundo dominado por máquinas.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 139</strong></div><button class="buy-btn" data-name="Horizon Zero Dawn" data-price="139"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="switch" data-name="The Legend of Zelda: Breath of the Wild">
+        <article class="game-card"><div class="game-image"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22500%22%20viewBox%3D%220%200%20900%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23073d39%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2313a88d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22900%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22730%22%20cy%3D%2280%22%20r%3D%22210%22%20fill%3D%22%2352f2d2%22%20opacity%3D%22.16%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22470%22%20r%3D%22230%22%20fill%3D%22%23ffb347%22%20opacity%3D%22.12%22/%3E%3Ctext%20x%3D%2255%22%20y%3D%22105%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2226%22%20font-weight%3D%22bold%22%20letter-spacing%3D%226%22%3ENINTENDO%20SWITCH%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22265%22%20fill%3D%22white%22%20font-family%3D%22Arial%22%20font-size%3D%2254%22%20font-weight%3D%22bold%22%3EThe%20Legend%20of%20Zelda%3A%20Breath%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22330%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3EGAMESTORE%20%E2%80%A2%20COLECCI%C3%93N%3C/text%3E%3C/svg%3E" alt="Imagen de The Legend of Zelda: Breath of the Wild" loading="lazy"><span class="game-tag">SWITCH</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>AVENTURA</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>The Legend of Zelda: Breath of the Wild</h3><p>Explora Hyrule y descubre sus secretos.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 249</strong></div><button class="buy-btn" data-name="The Legend of Zelda: Breath of the Wild" data-price="249"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="switch" data-name="Super Mario Odyssey">
+        <article class="game-card"><div class="game-image"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22500%22%20viewBox%3D%220%200%20900%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23073d39%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2313a88d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22900%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22730%22%20cy%3D%2280%22%20r%3D%22210%22%20fill%3D%22%2352f2d2%22%20opacity%3D%22.16%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22470%22%20r%3D%22230%22%20fill%3D%22%23ffb347%22%20opacity%3D%22.12%22/%3E%3Ctext%20x%3D%2255%22%20y%3D%22105%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2226%22%20font-weight%3D%22bold%22%20letter-spacing%3D%226%22%3ENINTENDO%20SWITCH%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22265%22%20fill%3D%22white%22%20font-family%3D%22Arial%22%20font-size%3D%2254%22%20font-weight%3D%22bold%22%3ESuper%20Mario%20Odyssey%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22330%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3EGAMESTORE%20%E2%80%A2%20COLECCI%C3%93N%3C/text%3E%3C/svg%3E" alt="Imagen de Super Mario Odyssey" loading="lazy"><span class="game-tag">SWITCH</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>PLATAFORMAS</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Super Mario Odyssey</h3><p>Acompaña a Mario en una aventura por nuevos mundos.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 229</strong></div><button class="buy-btn" data-name="Super Mario Odyssey" data-price="229"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="switch" data-name="Mario Kart 8 Deluxe">
+        <article class="game-card"><div class="game-image"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22500%22%20viewBox%3D%220%200%20900%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23073d39%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2313a88d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22900%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22730%22%20cy%3D%2280%22%20r%3D%22210%22%20fill%3D%22%2352f2d2%22%20opacity%3D%22.16%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22470%22%20r%3D%22230%22%20fill%3D%22%23ffb347%22%20opacity%3D%22.12%22/%3E%3Ctext%20x%3D%2255%22%20y%3D%22105%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2226%22%20font-weight%3D%22bold%22%20letter-spacing%3D%226%22%3ENINTENDO%20SWITCH%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22265%22%20fill%3D%22white%22%20font-family%3D%22Arial%22%20font-size%3D%2254%22%20font-weight%3D%22bold%22%3EMario%20Kart%208%20Deluxe%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22330%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3EGAMESTORE%20%E2%80%A2%20COLECCI%C3%93N%3C/text%3E%3C/svg%3E" alt="Imagen de Mario Kart 8 Deluxe" loading="lazy"><span class="game-tag">SWITCH</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>CARRERAS</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Mario Kart 8 Deluxe</h3><p>Compite con tus personajes favoritos.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 219</strong></div><button class="buy-btn" data-name="Mario Kart 8 Deluxe" data-price="219"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="switch" data-name="Animal Crossing: New Horizons">
+        <article class="game-card"><div class="game-image"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22500%22%20viewBox%3D%220%200%20900%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23073d39%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2313a88d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22900%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22730%22%20cy%3D%2280%22%20r%3D%22210%22%20fill%3D%22%2352f2d2%22%20opacity%3D%22.16%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22470%22%20r%3D%22230%22%20fill%3D%22%23ffb347%22%20opacity%3D%22.12%22/%3E%3Ctext%20x%3D%2255%22%20y%3D%22105%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2226%22%20font-weight%3D%22bold%22%20letter-spacing%3D%226%22%3ENINTENDO%20SWITCH%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22265%22%20fill%3D%22white%22%20font-family%3D%22Arial%22%20font-size%3D%2254%22%20font-weight%3D%22bold%22%3EAnimal%20Crossing%3A%20New%20Horizo%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22330%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3EGAMESTORE%20%E2%80%A2%20COLECCI%C3%93N%3C/text%3E%3C/svg%3E" alt="Imagen de Animal Crossing: New Horizons" loading="lazy"><span class="game-tag">SWITCH</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>SIMULACIÓN</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Animal Crossing: New Horizons</h3><p>Construye tu propia isla y disfruta a tu ritmo.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 239</strong></div><button class="buy-btn" data-name="Animal Crossing: New Horizons" data-price="239"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="switch" data-name="Super Smash Bros. Ultimate">
+        <article class="game-card"><div class="game-image"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22500%22%20viewBox%3D%220%200%20900%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23073d39%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2313a88d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22900%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22730%22%20cy%3D%2280%22%20r%3D%22210%22%20fill%3D%22%2352f2d2%22%20opacity%3D%22.16%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22470%22%20r%3D%22230%22%20fill%3D%22%23ffb347%22%20opacity%3D%22.12%22/%3E%3Ctext%20x%3D%2255%22%20y%3D%22105%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2226%22%20font-weight%3D%22bold%22%20letter-spacing%3D%226%22%3ENINTENDO%20SWITCH%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22265%22%20fill%3D%22white%22%20font-family%3D%22Arial%22%20font-size%3D%2254%22%20font-weight%3D%22bold%22%3ESuper%20Smash%20Bros.%20Ultimate%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22330%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3EGAMESTORE%20%E2%80%A2%20COLECCI%C3%93N%3C/text%3E%3C/svg%3E" alt="Imagen de Super Smash Bros. Ultimate" loading="lazy"><span class="game-tag">SWITCH</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>LUCHA</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Super Smash Bros. Ultimate</h3><p>Reúne a grandes personajes en combates épicos.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 249</strong></div><button class="buy-btn" data-name="Super Smash Bros. Ultimate" data-price="249"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="switch2" data-name="Mario Kart World">
+        <article class="game-card"><div class="game-image"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22500%22%20viewBox%3D%220%200%20900%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23073d39%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2313a88d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22900%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22730%22%20cy%3D%2280%22%20r%3D%22210%22%20fill%3D%22%2352f2d2%22%20opacity%3D%22.16%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22470%22%20r%3D%22230%22%20fill%3D%22%23ffb347%22%20opacity%3D%22.12%22/%3E%3Ctext%20x%3D%2255%22%20y%3D%22105%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2226%22%20font-weight%3D%22bold%22%20letter-spacing%3D%226%22%3ENINTENDO%20SWITCH%202%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22265%22%20fill%3D%22white%22%20font-family%3D%22Arial%22%20font-size%3D%2254%22%20font-weight%3D%22bold%22%3EMario%20Kart%20World%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22330%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3EGAMESTORE%20%E2%80%A2%20COLECCI%C3%93N%3C/text%3E%3C/svg%3E" alt="Imagen de Mario Kart World" loading="lazy"><span class="game-tag">SWITCH2</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>CARRERAS</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Mario Kart World</h3><p>Compite en un enorme mundo conectado.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 329</strong></div><button class="buy-btn" data-name="Mario Kart World" data-price="329"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="switch2" data-name="Donkey Kong Bananza">
+        <article class="game-card"><div class="game-image"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22500%22%20viewBox%3D%220%200%20900%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23073d39%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2313a88d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22900%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22730%22%20cy%3D%2280%22%20r%3D%22210%22%20fill%3D%22%2352f2d2%22%20opacity%3D%22.16%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22470%22%20r%3D%22230%22%20fill%3D%22%23ffb347%22%20opacity%3D%22.12%22/%3E%3Ctext%20x%3D%2255%22%20y%3D%22105%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2226%22%20font-weight%3D%22bold%22%20letter-spacing%3D%226%22%3ENINTENDO%20SWITCH%202%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22265%22%20fill%3D%22white%22%20font-family%3D%22Arial%22%20font-size%3D%2254%22%20font-weight%3D%22bold%22%3EDonkey%20Kong%20Bananza%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22330%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3EGAMESTORE%20%E2%80%A2%20COLECCI%C3%93N%3C/text%3E%3C/svg%3E" alt="Imagen de Donkey Kong Bananza" loading="lazy"><span class="game-tag">SWITCH2</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>PLATAFORMAS</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Donkey Kong Bananza</h3><p>Atraviesa escenarios destructibles con Donkey Kong.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 329</strong></div><button class="buy-btn" data-name="Donkey Kong Bananza" data-price="329"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="switch2" data-name="Pokémon Legends: Z-A">
+        <article class="game-card"><div class="game-image"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22500%22%20viewBox%3D%220%200%20900%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23073d39%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2313a88d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22900%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22730%22%20cy%3D%2280%22%20r%3D%22210%22%20fill%3D%22%2352f2d2%22%20opacity%3D%22.16%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22470%22%20r%3D%22230%22%20fill%3D%22%23ffb347%22%20opacity%3D%22.12%22/%3E%3Ctext%20x%3D%2255%22%20y%3D%22105%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2226%22%20font-weight%3D%22bold%22%20letter-spacing%3D%226%22%3ENINTENDO%20SWITCH%202%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22265%22%20fill%3D%22white%22%20font-family%3D%22Arial%22%20font-size%3D%2254%22%20font-weight%3D%22bold%22%3EPok%C3%A9mon%20Legends%3A%20Z-A%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22330%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3EGAMESTORE%20%E2%80%A2%20COLECCI%C3%93N%3C/text%3E%3C/svg%3E" alt="Imagen de Pokémon Legends: Z-A" loading="lazy"><span class="game-tag">SWITCH2</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>RPG · AVENTURA</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Pokémon Legends: Z-A</h3><p>Vive una nueva aventura Pokémon en Ciudad Luminalia.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 319</strong></div><button class="buy-btn" data-name="Pokémon Legends: Z-A" data-price="319"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="switch2" data-name="Kirby Air Riders">
+        <article class="game-card"><div class="game-image"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22500%22%20viewBox%3D%220%200%20900%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23073d39%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2313a88d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22900%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22730%22%20cy%3D%2280%22%20r%3D%22210%22%20fill%3D%22%2352f2d2%22%20opacity%3D%22.16%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22470%22%20r%3D%22230%22%20fill%3D%22%23ffb347%22%20opacity%3D%22.12%22/%3E%3Ctext%20x%3D%2255%22%20y%3D%22105%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2226%22%20font-weight%3D%22bold%22%20letter-spacing%3D%226%22%3ENINTENDO%20SWITCH%202%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22265%22%20fill%3D%22white%22%20font-family%3D%22Arial%22%20font-size%3D%2254%22%20font-weight%3D%22bold%22%3EKirby%20Air%20Riders%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22330%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3EGAMESTORE%20%E2%80%A2%20COLECCI%C3%93N%3C/text%3E%3C/svg%3E" alt="Imagen de Kirby Air Riders" loading="lazy"><span class="game-tag">SWITCH2</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>CARRERAS</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Kirby Air Riders</h3><p>Disfruta carreras llenas de velocidad y acción.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 319</strong></div><button class="buy-btn" data-name="Kirby Air Riders" data-price="319"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="switch2" data-name="Zelda: Breath of the Wild – Switch 2 Edition">
+        <article class="game-card"><div class="game-image"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22500%22%20viewBox%3D%220%200%20900%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23073d39%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2313a88d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22900%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22730%22%20cy%3D%2280%22%20r%3D%22210%22%20fill%3D%22%2352f2d2%22%20opacity%3D%22.16%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22470%22%20r%3D%22230%22%20fill%3D%22%23ffb347%22%20opacity%3D%22.12%22/%3E%3Ctext%20x%3D%2255%22%20y%3D%22105%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2226%22%20font-weight%3D%22bold%22%20letter-spacing%3D%226%22%3ENINTENDO%20SWITCH%202%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22265%22%20fill%3D%22white%22%20font-family%3D%22Arial%22%20font-size%3D%2254%22%20font-weight%3D%22bold%22%3EZelda%3A%20Breath%20of%20the%20Wild%20%E2%80%93%3C/text%3E%3Ctext%20x%3D%2255%22%20y%3D%22330%22%20fill%3D%22%23b8fff0%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3EGAMESTORE%20%E2%80%A2%20COLECCI%C3%93N%3C/text%3E%3C/svg%3E" alt="Imagen de Zelda: Breath of the Wild – Switch 2 Edition" loading="lazy"><span class="game-tag">SWITCH2</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>AVENTURA</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Zelda: Breath of the Wild – Switch 2 Edition</h3><p>Regresa a Hyrule con una experiencia mejorada.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 349</strong></div><button class="buy-btn" data-name="Zelda: Breath of the Wild – Switch 2 Edition" data-price="349"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="steam" data-name="Cyberpunk 2077">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg" alt="Imagen de Cyberpunk 2077" loading="lazy"><span class="game-tag">STEAM</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>ACCIÓN · RPG</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Cyberpunk 2077</h3><p>Explora Night City en una aventura futurista.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 249</strong></div><button class="buy-btn" data-name="Cyberpunk 2077" data-price="249"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="steam" data-name="Elden Ring">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg" alt="Imagen de Elden Ring" loading="lazy"><span class="game-tag">STEAM</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>RPG · ACCIÓN</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Elden Ring</h3><p>Conviértete en el señor del Círculo.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 279</strong></div><button class="buy-btn" data-name="Elden Ring" data-price="279"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="steam" data-name="Baldur’s Gate 3">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1086940/header.jpg" alt="Imagen de Baldur’s Gate 3" loading="lazy"><span class="game-tag">STEAM</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>RPG · ESTRATEGIA</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Baldur’s Gate 3</h3><p>Forma tu equipo y decide el destino de tu aventura.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 299</strong></div><button class="buy-btn" data-name="Baldur’s Gate 3" data-price="299"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="steam" data-name="Hogwarts Legacy">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/990080/header.jpg" alt="Imagen de Hogwarts Legacy" loading="lazy"><span class="game-tag">STEAM</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>AVENTURA · RPG</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Hogwarts Legacy</h3><p>Descubre la magia de Hogwarts.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 239</strong></div><button class="buy-btn" data-name="Hogwarts Legacy" data-price="239"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="steam" data-name="Resident Evil 4">
+        <article class="game-card"><div class="game-image"><img src="https://cdn.akamai.steamstatic.com/steam/apps/2050650/header.jpg" alt="Imagen de Resident Evil 4" loading="lazy"><span class="game-tag">STEAM</span><button class="wish-btn" aria-label="Añadir a favoritos"><i class="bi bi-heart"></i></button></div><div class="game-info"><div class="game-meta"><span>TERROR · ACCIÓN</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9</span></div><h3>Resident Evil 4</h3><p>Sobrevive a una misión llena de peligros.</p><div class="game-bottom"><div><small>Precio referencial</small><strong>Bs 199</strong></div><button class="buy-btn" data-name="Resident Evil 4" data-price="199"><i class="bi bi-cart-plus"></i> Comprar</button></div></div></article>
+      </div>
+    </div>
+    <p class="no-results d-none" id="noResults">No se encontraron videojuegos con esa búsqueda.</p>
+  </section>
+
+  <section class="promo-section">
+    <div class="container promo-content"><div><span class="eyebrow">TU ESPACIO GAMER</span><h2>La próxima partida<br>comienza <span>aquí.</span></h2><p>Encuentra tus juegos favoritos en un solo lugar.</p><a href="#catalogo" class="btn btn-primary-glow">Explorar catálogo <i class="bi bi-arrow-right"></i></a></div><div class="promo-art"><i class="bi bi-controller"></i><span class="orb orb-one"></span><span class="orb orb-two"></span></div></div>
+  </section>
+
+  <section class="section-space container" id="nosotros">
+    <div class="section-heading centered"><div><span class="eyebrow">SOMOS GAMESTORE</span><h2>Más que una tienda, <span>una comunidad.</span></h2><p>Trabajamos para acercarte al entretenimiento que más te gusta.</p></div></div>
+    <div class="row g-4 feature-row">
+      <div class="col-md-4"><div class="feature-card"><i class="bi bi-controller"></i><h3>Variedad gamer</h3><p>Un catálogo con diferentes géneros para todos los gustos.</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><i class="bi bi-bag-check"></i><h3>Compra sencilla</h3><p>Una experiencia clara, rápida y fácil de utilizar.</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><i class="bi bi-headset"></i><h3>Atención cercana</h3><p>Estamos para ayudarte a encontrar tu próximo juego.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<section class="contact-cta" id="contacto-directo">
+  <div class="container">
+    <div class="contact-cta-card">
+      <div class="contact-cta-icon"><i class="bi bi-whatsapp"></i></div>
+      <div class="contact-cta-copy">
+        <span class="eyebrow">ESTAMOS PARA AYUDARTE</span>
+        <h2>¿Buscas tu próximo <span>videojuego?</span></h2>
+        <p>Escríbenos por WhatsApp para consultar precios, disponibilidad y recibir atención.</p>
+      </div>
+      <a class="whatsapp-cta" href="https://wa.me/59137465298?text=Hola%20GameStore%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20videojuegos." target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-whatsapp"></i> Contactar por WhatsApp <i class="bi bi-arrow-up-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="container footer-main">
+    <div class="row g-4">
+      <div class="col-md-4"><a class="navbar-brand fw-bold" href="#inicio"><span class="brand-icon"><i class="bi bi-controller"></i></span> GAME<span>STORE</span></a><p class="footer-about">Tu tienda gamer: descubre nuevos mundos, encuentra tus títulos favoritos y disfruta cada partida.</p><div class="socials"><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a><a href="#" aria-label="Discord"><i class="bi bi-discord"></i></a></div></div>
+      <div class="col-6 col-md-4"><h4>Enlaces rápidos</h4><ul class="footer-links"><li><a href="#inicio">Inicio</a></li><li><a href="#catalogo">Videojuegos</a></li><li><a href="#nosotros">Sobre nosotros</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div class="col-6 col-md-4"><h4>Información</h4><ul class="contact-list"><li><i class="bi bi-geo-alt"></i> Santa Cruz de la Sierra, Bolivia</li><li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/59137465298" target="_blank" rel="noopener noreferrer">+591 37465298</a></li><li><i class="bi bi-envelope"></i> contacto@gamestore.com</li><li><i class="bi bi-clock"></i> Lunes a sábado: 09:00–18:00</li></ul></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container d-flex flex-column flex-md-row justify-content-between gap-2"><span>© 2026 GameStore. Proyecto académico de Diseño Web I.</span><span>Hecho para la comunidad gamer <i class="bi bi-heart-fill"></i></span></div></div>
+</footer>
+
+<div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content cart-modal">
+    <div class="modal-header"><h5 class="modal-title" id="cartModalLabel"><i class="bi bi-cart3 me-2"></i>Tu carrito</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+    <div class="modal-body"><div id="cartItems"><p class="empty-cart">Tu carrito está vacío. ¡Agrega un videojuego!</p></div><div class="cart-total"><span>Total</span><strong id="cartTotal">Bs 0</strong></div></div>
+    <div class="modal-footer"><button class="btn btn-outline-light" data-bs-dismiss="modal">Seguir viendo</button><button class="btn btn-primary-glow" id="checkoutBtn">Finalizar compra</button></div>
+  </div></div>
+</div>
+<a class="whatsapp-float" href="https://wa.me/59137465298?text=Hola%20GameStore%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" aria-label="Contactar a GameStore por WhatsApp" title="Chatea con nosotros">
+  <i class="bi bi-whatsapp"></i><span>¿Necesitas ayuda?</span>
+</a>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="addedToast" class="toast text-bg-dark border-0" role="status"><div class="d-flex"><div class="toast-body"><i class="bi bi-check-circle-fill text-success me-2"></i><span id="toastMessage">Producto agregado al carrito.</span></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
