@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b1a9a"/><stop offset="1" stop-color="#ff4d00"/></linearGradient></defs>
+<rect width="900" height="500" fill="url(#g)"/>
+<circle cx="765" cy="75" r="210" fill="#fff" opacity=".12"/>
+<circle cx="90" cy="490" r="230" fill="#ff2e93" opacity=".22"/>
+<polygon points="558,500 702,500 846,0 702,0" fill="#fff" opacity=".07"/>
+<text x="54" y="85" fill="#bff6ff" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" letter-spacing="6">NINTENDO SWITCH 2</text>
+<text x="54" y="233" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="bold">Pokémon Legends:</text><text x="54" y="299" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="bold">Z-A</text>
+<text x="54" y="460" fill="#ffffff" opacity=".8" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="4">GAMESTORE • COLECCIÓN</text>
+</svg>

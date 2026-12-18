@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="650" viewBox="0 0 1600 650">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e2340"/><stop offset="1" stop-color="#2f8ccf"/></linearGradient></defs>
+<rect width="1600" height="650" fill="url(#g)"/>
+<circle cx="1360" cy="98" r="273" fill="#fff" opacity=".12"/>
+<circle cx="160" cy="637" r="299" fill="#ff2e93" opacity=".22"/>
+<polygon points="992,650 1248,650 1504,0 1248,0" fill="#fff" opacity=".07"/>
+<text x="96" y="111" fill="#bff6ff" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="bold" letter-spacing="6">STEAM · PC</text>
+<text x="96" y="354" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="bold">Elden Ring</text>
+<text x="96" y="598" fill="#ffffff" opacity=".8" font-family="Arial, Helvetica, sans-serif" font-size="31" letter-spacing="4">GAMESTORE • COLECCIÓN</text>
+</svg>
